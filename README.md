@@ -1,5 +1,12 @@
 # RISC-V Control of an APB Timer and PWM on the DE2
 
+<p align="center">
+  <img alt="Quartus II 13.0" src="https://img.shields.io/badge/FPGA%20build-Quartus%20II%2013.0-6f42c1">
+  <img alt="Icarus Verilog" src="https://img.shields.io/badge/Simulation-Icarus%20Verilog-0075a2">
+  <img alt="GTKWave" src="https://img.shields.io/badge/Waveforms-GTKWave-2ea44f">
+  <img alt="USB-Blaster" src="https://img.shields.io/badge/Programmer-USB--Blaster-d97706">
+</p>
+
 Digital System Design · Topic 05 · Nguyễn Trung Anh (ITITDK22137) and Lê Đoàn Minh Ngọc (ITITDK23023)
 
 An RV32I processor sets the brightness of an LED on the Terasic DE2. In manual mode a switch selects the PWM duty. In automatic mode a hardware timer sets the pace of a repeating fade. The project combines the Lab 11 processor and GPIO with the team's midterm APB timer/PWM peripheral. Firmware replaces the midterm ROM sequencer as the source of peripheral commands.
