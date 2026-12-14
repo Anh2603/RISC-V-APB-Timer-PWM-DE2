@@ -1,0 +1,4 @@
+VCD info: dumpfile sim/fade.vcd opened for output.
+PASS held KEY1: automatic ramp 0 to 100
+PASS automatic ramp 100 to 0 and reversal
+PASS return to manual; SW0 selects 75 and 25

@@ -1,0 +1,8 @@
+VCD info: dumpfile sim/topic05.vcd opened for output.
+APB DUTY0 write = 25
+PASS SW0=0 DUTY0=25 PWM0 high=25/100 clocks
+APB DUTY0 write = 75
+PASS SW0=1 DUTY0=75 PWM0 high=75/100 clocks
+APB DUTY0 write = 25
+PASS SW0=0 DUTY0=25 PWM0 high=25/100 clocks
+PASS tb_pwm

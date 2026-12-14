@@ -1,2 +1,63 @@
-# RISC-V-APB-Timer-PWM-DE2
-RV32I firmware controls an APB timer and PWM on the Terasic DE2 Cyclone II, with manual brightness and timer-driven fading.
+# RISC-V Control of an APB Timer and PWM on the DE2
+
+Digital System Design · Topic 05 · Nguyễn Trung Anh (ITITDK22137) and Lê Đoàn Minh Ngọc (ITITDK23023)
+
+An RV32I processor sets the brightness of an LED on the Terasic DE2. In manual mode a switch selects the PWM duty. In automatic mode a hardware timer sets the pace of a repeating fade. The project combines the Lab 11 processor and GPIO with the team's midterm APB timer/PWM peripheral. Firmware replaces the midterm ROM sequencer as the source of peripheral commands.
+
+## Architecture
+
+```mermaid
+flowchart LR
+  CPU["RV32I CPU"] --> Decode["Address decoder"]
+  Decode --> GPIO["GPIO: switches and red LEDs"]
+  Decode --> APB["APB master"]
+  APB --> Timer["Topic 05 timer and PWM"]
+  Timer --> LED["LEDG0"]
+```
+
+[SoC integration](rtl/soc_top.v) · [APB register map](rtl/topic05/apb_timer.v) · [C firmware](firmware/topic05.c) · [DE2 wrapper](board/top_de2.v)
+
+Firmware checks the device ID at 0x10004054, writes the duty at 0x10004034 and reads it back for display on LEDR. In automatic mode it polls the timer overflow flag and clears the event after each step. At 50 MHz the timer overflows every 40 ms. A five-percentage-point change per overflow gives a full brightness cycle of about 1.6 seconds.
+
+## Board demo
+
+| Case | Control | Expected output |
+|---|---|---|
+| Manual, 25% | Reset with KEY0 and leave SW0 down | LEDG0 at 25% duty; LEDR reads 25 |
+| Manual, 75% | Raise SW0 | LEDG0 at 75% duty; LEDR reads 75 |
+| Automatic fading | Press and release KEY1 | LEDR15 lights; LEDG0 fades up and down. Press KEY1 again to restore manual mode. |
+
+## Run the regression
+
+From the repository root in WSL/Linux with Icarus Verilog installed:
+
+```bash
+bash run_sim.sh
+gtkwave sim/topic05.vcd
+# For the automatic-mode trace:
+gtkwave sim/fade.vcd
+```
+
+The manual test counts PWM high cycles over each 100-clock period. The automatic test exercises the board wrapper, press filtering, both ends of the ramp and the return to manual mode. It shortens the button filter and timer prescaler for simulation.
+
+![PWM duty rises from zero to 100 percent and falls back to zero](docs/timer-fade.png)
+
+The plot shows the duty readback recorded during the accelerated automatic-mode regression. [Manual test results](docs/tb_pwm.log) · [Automatic test results](docs/tb_fade.log)
+
+## Build and program the FPGA
+
+1. Open [topic05_timer_fade.qpf](topic05_timer_fade.qpf) with Quartus II 13.0. Target: Cyclone II EP2C35F672C6.
+2. Run **Processing → Start Compilation**. The RAM is initialized from [firmware/topic05.hex](firmware/topic05.hex).
+3. In **Tools → Programmer**, select USB-Blaster and JTAG, add output_files/topic05_timer_fade.sof, select Program/Configure and start.
+4. Reset with KEY0 and try the three cases above.
+
+## Source tree
+
+| Directory | Contents |
+|---|---|
+| board | DE2 wrapper, button filtering and clock constraint |
+| rtl | RV32I core, memory, GPIO and SoC address decoder |
+| rtl/topic05 | APB master, timer, PWM and interrupt controller |
+| firmware | C source, assembly startup, linker script and board firmware image |
+| sim | Self-checking SystemVerilog tests |
+| docs | Simulation evidence |
