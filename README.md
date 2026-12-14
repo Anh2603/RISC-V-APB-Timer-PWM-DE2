@@ -35,6 +35,28 @@ Firmware checks the device ID at 0x10004054, writes the duty at 0x10004034 and r
 | Manual, 75% | Raise SW0 | LEDG0 at 75% duty; LEDR reads 75 |
 | Automatic fading | Press and release KEY1 | LEDR15 lights; LEDG0 fades up and down. Press KEY1 again to restore manual mode. |
 
+### Case 1 — Manual PWM at 25%
+
+With SW0 down, LEDR4, LEDR3 and LEDR0 show the duty register readback of 25.
+
+[![DE2 board with manual PWM set to 25%](docs/board-demo/case-1-pwm-25.webp)](docs/board-demo/case-1-pwm-25.webp)
+
+[Second photo of the 25% setting](docs/board-demo/case-1-pwm-25-detail.webp)
+
+### Case 2 — Manual PWM at 75%
+
+With SW0 up, LEDR6, LEDR3, LEDR1 and LEDR0 show the duty register readback of 75.
+
+[![DE2 board with manual PWM set to 75%](docs/board-demo/case-2-pwm-75.webp)](docs/board-demo/case-2-pwm-75.webp)
+
+### Case 3 — Timer-controlled LED fading
+
+After KEY1 is pressed, LEDR15 indicates automatic mode. The video shows LEDG0 changing brightness while the duty readback on the red LEDs changes.
+
+[![DE2 board in automatic fading mode](docs/board-demo/case-3-fade.webp)](docs/board-demo/case-3-fade.mp4)
+
+[Watch the board demo (MP4, 8.4 s)](docs/board-demo/case-3-fade.mp4)
+
 ## Run the regression
 
 From the repository root in WSL/Linux with Icarus Verilog installed:
