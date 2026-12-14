@@ -77,6 +77,14 @@ gtkwave sim/topic05.vcd
 gtkwave sim/fade.vcd
 ```
 
+[![Manual PWM waveform showing SW0, duty readback and PWM0](docs/waveform-manual-pwm.png)](docs/waveform-manual-pwm.png)
+
+*Manual PWM simulation. The duty readback changes from 25 to 75 and back to 25 as SW0 changes.*
+
+[![Timer fade waveform showing KEY1, the automatic-mode indicator and duty readback](docs/waveform-timer-fade.png)](docs/waveform-timer-fade.png)
+
+*Timer-controlled fade simulation. The duty ramps from 0% to 100% and back to 0%. The testbench accelerates the timer.*
+
 The manual test counts PWM high cycles over each 100-clock period. The automatic test exercises the board wrapper, press filtering, both ends of the ramp and the return to manual mode. It shortens the button filter and timer prescaler for simulation.
 
 ![PWM duty rises from zero to 100 percent and falls back to zero](docs/timer-fade.png)
