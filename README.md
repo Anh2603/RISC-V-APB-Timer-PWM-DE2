@@ -53,9 +53,11 @@ With SW0 up, LEDR6, LEDR3, LEDR1 and LEDR0 show the duty register readback of 75
 
 After KEY1 is pressed, LEDR15 indicates automatic mode. The video shows LEDG0 changing brightness while the duty readback on the red LEDs changes.
 
-[![DE2 board in automatic fading mode](docs/board-demo/case-3-fade.webp)](docs/board-demo/case-3-fade.mp4)
+| Hardware photo | Live demo |
+| :---: | :---: |
+| [![DE2 board with LEDR15 lit in automatic mode](docs/board-demo/case-3-fade.webp)](docs/board-demo/case-3-fade.webp) | [![LEDG0 fades on the DE2 board](docs/board-demo/case-3-fade.gif)](docs/board-demo/case-3-fade.mp4) |
 
-[Watch the board demo (MP4, 8.4 s)](docs/board-demo/case-3-fade.mp4)
+The GIF shows a segment of the board recording. [Watch the full 8.4-second demo (MP4)](docs/board-demo/case-3-fade.mp4).
 
 ## Run the regression
 
