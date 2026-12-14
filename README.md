@@ -6,6 +6,14 @@ An RV32I processor sets the brightness of an LED on the Terasic DE2. In manual m
 
 ## Architecture
 
+[![Quartus RTL view inside the RISC-V SoC](docs/soc-core-rtl.png)](docs/soc-core-rtl.png)
+
+*Figure 1. Quartus RTL view inside `soc_top`, showing the RV32I CPU, APB master and Topic 05 timer/PWM peripheral.*
+
+[![Quartus RTL view of the DE2 top level](docs/de2-top-rtl.png)](docs/de2-top-rtl.png)
+
+*Figure 2. Quartus RTL view of `top_de2`, showing the SoC, reset and KEY1 filtering logic, and board I/O.*
+
 ```mermaid
 flowchart LR
   CPU["RV32I CPU"] --> Decode["Address decoder"]
